@@ -42,8 +42,9 @@ while(routeQueue.length){
   const asset=href.searchParams.get('url')||href.pathname;
   if(!/^\/art\/[a-z]+\.webp$/.test(asset))throw new Error('Unexpected image: '+asset);
   item.setAttribute('src',relativePath(path,asset.slice(1)));
-  item.removeAttribute('srcset');
-  item.removeAttribute('sizes');
+  for(const attribute of Object.keys(item.rawAttributes)){
+   if(/^(srcset|sizes)$/i.test(attribute))item.removeAttribute(attribute);
+  }
  }
  for(const item of body.querySelectorAll('a[href]')){
   const href=new URL(item.getAttribute('href'),origin+path);
