@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local database password}
+      POSTGRES_DB: zarava
+    volumes:
+      - zarava_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d zarava"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  seed:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/zarava
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set a separate app database password}
+      DEMO_ACCESS: ${DEMO_ACCESS:-1}
+      SHOP_PASSWORD_AVA: ${SHOP_PASSWORD_AVA:-}
+      SHOP_PASSWORD_NIA: ${SHOP_PASSWORD_NIA:-}
+      SHOP_PASSWORD_VIDA: ${SHOP_PASSWORD_VIDA:-}
+    command: ["node", "scripts/seed.mjs"]
+    depends_on:
+      db: {condition: service_healthy}
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://zarava:${APP_DB_PASSWORD:?Set a separate app database password}@db:5432/zarava
+      SESSION_SECRET: ${SESSION_SECRET:?Set a random session secret}
+      DEMO_ACCESS: ${DEMO_ACCESS:-1}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      TENANT_HOSTS: ${TENANT_HOSTS:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      seed: {condition: service_completed_successfully}
+volumes:
+  zarava_pg:

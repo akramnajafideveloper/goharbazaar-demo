@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.next-gohar/
+.next-review/
+.runtime/
+.env*
+!.env.example
+*.log

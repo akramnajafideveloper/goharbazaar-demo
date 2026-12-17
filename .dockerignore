@@ -1,0 +1,11 @@
+.next
+.next-gohar
+.next-review
+node_modules
+.runtime
+.env*
+.git
+docs
+*.zip
+*.cmd
+*.png

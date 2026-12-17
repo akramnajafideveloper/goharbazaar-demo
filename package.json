@@ -1,0 +1,13 @@
+{
+  "name": "zarava",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
+    "shop:add": "node --env-file-if-exists=.env.local scripts/shop-add.mjs"
+  },
+  "dependencies": {"next":"16.5.3","react":"19.2.6","react-dom":"19.2.6","pg":"8.22.0","lucide-react":"^0.577.0","zod":"^4.3.6"}
+}
